@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Simple · Interactive Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2540;
+  --ink-soft:#4a5878;
+  --ink-faint:#8a94ad;
+  --gold:#b08545;
+  --gold-light:#d4b178;
+  --gold-pale:#f0e2c4;
+  --cream:#faf5ec;
+  --paper:#ffffff;
+  --mint:#3d7a5f;
+  --mint-soft:#dff0e7;
+  --rose:#b23a48;
+  --rose-soft:#f8dfe2;
+  --plum:#5c3a6e;
+  --plum-soft:#ebdff2;
+  --sky:#2c6aa0;
+  --sky-soft:#ddeaf6;
+  --line:#e7ddc8;
+  --line-strong:#d4c5a4;
+  --shadow-sm:0 2px 8px rgba(27,37,64,.06);
+  --shadow-md:0 8px 26px rgba(27,37,64,.09);
+  --shadow-lg:0 20px 50px rgba(27,37,64,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(176,133,69,.07) 0%, transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(92,58,110,.05) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b08545' stroke-width='0.6' stroke-opacity='0.18'%3E%3Cpath d='M36 0 L72 36 L36 72 L0 36 Z'/%3E%3Cpath d='M36 18 L54 36 L36 54 L18 36 Z'/%3E%3Ccircle cx='36' cy='36' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+header.top{text-align:center;padding:38px 12px 22px}
+header.top .eyebrow{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  font-weight:700;color:var(--gold);margin-bottom:14px;
+}
+header.top h1{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(34px,7vw,64px);line-height:1.02;letter-spacing:-1px;
+  color:var(--ink);margin-bottom:12px;
+}
+header.top h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+header.top .sub{
+  font-size:clamp(14px,2.2vw,16px);color:var(--ink-soft);
+  max-width:620px;margin:0 auto;font-weight:500;
+}
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;margin:22px auto;max-width:340px;
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+}
+.divider span{font-size:14px;color:var(--gold);letter-spacing:6px}
+
+nav.tabs{
+  display:flex;justify-content:center;gap:6px;
+  margin:6px auto 34px;flex-wrap:wrap;padding:6px;
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--line);border-radius:999px;
+  width:fit-content;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(6px);
+}
+nav.tabs button{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:.3px;padding:11px 20px;border:none;border-radius:999px;
+  background:transparent;color:var(--ink-soft);cursor:pointer;
+  transition:.2s;display:flex;align-items:center;gap:8px;
+}
+nav.tabs button:hover{color:var(--ink);background:rgba(176,133,69,.08)}
+nav.tabs button.active{background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(27,37,64,.24)}
+nav.tabs button .tb-ico{font-size:15px}
+nav.tabs button.vocab-tab:hover{background:rgba(13,115,119,.08);color:#0d7377}
+nav.tabs button.vocab-tab.active{background:#0d7377;box-shadow:0 4px 14px rgba(13,115,119,.3)}
+
+.section{display:none;animation:rise .35s ease}
+.section.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:26px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  position:relative;overflow:hidden;transition:box-shadow .25s, transform .25s;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-light));
+  opacity:.55;
+}
+.card:hover{box-shadow:var(--shadow-md)}
+
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.sec-num{
+  flex-shrink:0;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ink),#2d3a60);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:700;font-size:17px;
+  box-shadow:0 4px 12px rgba(27,37,64,.25);
+}
+.sec-head h2{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(20px,3.2vw,26px);line-height:1.2;
+  color:var(--ink);letter-spacing:-.3px;
+}
+.sec-head .sub{font-size:13.5px;color:var(--ink-faint);font-weight:500;margin-top:3px}
+
+p,li{font-size:15px;line-height:1.7;color:var(--ink-soft)}
+.en{color:var(--plum);font-weight:600}
+.hl{color:var(--gold);font-weight:700}
+.mono{font-family:'Inter',monospace;font-weight:700;color:var(--mint);letter-spacing:.2px}
+
+.use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.use{
+  border-radius:16px;padding:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#fffdfa,#fbf7ee);
+  transition:transform .2s, box-shadow .2s;
+}
+.use:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.use .ico{font-size:24px;margin-bottom:8px;display:block}
+.use h4{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:var(--ink);margin-bottom:8px}
+.use .ex{font-size:13.5px;line-height:1.5;color:var(--ink-soft);font-style:italic}
+.use .ex b{color:var(--gold);font-style:normal;font-weight:700}
+.use.u1{border-left:4px solid var(--mint)}
+.use.u2{border-left:4px solid var(--sky)}
+.use.u3{border-left:4px solid var(--plum)}
+.use.u4{border-left:4px solid var(--gold)}
+
+.tbl{
+  width:100%;border-collapse:separate;border-spacing:0;
+  margin:8px 0 14px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);font-size:14.5px;
+}
+.tbl th{
+  background:linear-gradient(180deg,#f6efdf,#efe5d0);color:var(--ink);
+  font-family:'Inter',sans-serif;font-weight:700;font-size:12.5px;
+  letter-spacing:1px;text-transform:uppercase;padding:13px 16px;
+  text-align:left;border-bottom:1px solid var(--line-strong);
+}
+.tbl td{
+  padding:13px 16px;border-bottom:1px solid var(--line);
+  background:#fff;color:var(--ink-soft);font-size:14.5px;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.en{color:var(--plum);font-weight:600;font-size:15px}
+.tbl td strong{color:var(--gold);font-weight:800}
+
+.spell{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.spell-item{
+  border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;background:linear-gradient(180deg,#fffdfa,#fbf7ee);
+}
+.spell-item .rule{
+  font-weight:700;font-size:13px;color:var(--gold);
+  letter-spacing:.3px;text-transform:uppercase;margin-bottom:6px;
+}
+.spell-item .res{
+  font-family:'Playfair Display',serif;font-size:18px;
+  color:var(--ink);font-weight:700;margin-bottom:4px;
+}
+.spell-item .res b{color:var(--mint)}
+.spell-item .note{font-size:12.5px;color:var(--ink-faint)}
+
+.freq-scale{
+  display:flex;align-items:center;gap:0;margin:18px 0 8px;
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);
+}
+.freq-scale .step{
+  flex:1;padding:14px 8px;text-align:center;
+  font-size:13.5px;font-weight:600;color:#fff;position:relative;
+}
+.freq-scale .step span{display:block;font-size:11px;opacity:.85;margin-top:3px;font-weight:500}
+.freq-scale .s1{background:#3d7a5f}
+.freq-scale .s2{background:#5a946f}
+.freq-scale .s3{background:#8eb183}
+.freq-scale .s4{background:#c8b98a}
+.freq-scale .s5{background:#b98e6c}
+.freq-scale .s6{background:#8a5b53}
+
+.box{
+  border-radius:14px;padding:16px 18px 16px 20px;
+  margin:14px 0;font-size:14.5px;line-height:1.65;
+  position:relative;border-left:4px solid;
+}
+.box .box-title{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:14px;letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:6px;display:flex;align-items:center;gap:8px;
+}
+.box.tip{background:#f0f7f3;border-color:var(--mint)}
+.box.tip .box-title{color:var(--mint)}
+.box.warn{background:#fdf4ef;border-color:#c76a3c}
+.box.warn .box-title{color:#b45a2c}
+.box.mistake{background:#fdf1f2;border-color:var(--rose)}
+.box.mistake .box-title{color:var(--rose)}
+.box p{font-size:14px;margin-bottom:4px}
+.box p:last-child{margin-bottom:0}
+.box .bad{color:var(--rose);text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}
+.box .good{color:var(--mint);font-weight:700}
+
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:6px}
+.feature{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:28px 24px;cursor:pointer;text-align:left;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  position:relative;overflow:hidden;font-family:'Inter',sans-serif;
+}
+.feature::after{
+  content:"";position:absolute;right:-40px;bottom:-40px;
+  width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(176,133,69,.12),transparent 65%);
+  transition:.3s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--gold-light)}
+.feature:hover::after{transform:scale(1.4)}
+.feature .fnum{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:14px}
+.feature .fico{font-size:38px;line-height:1;margin-bottom:14px}
+.feature h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.feature p{font-size:14px;color:var(--ink-soft);line-height:1.6}
+.feature .farrow{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:1px;color:var(--gold);text-transform:uppercase}
+
+.games-toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  flex-wrap:wrap;margin-bottom:22px;padding:14px 18px;
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow-sm);
+}
+.games-toolbar .gt-label{font-size:13px;font-weight:600;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+.switch{position:relative;display:inline-block;width:46px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#d8d0bd;border-radius:26px;transition:.3s}
+.slider::before{
+  content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.switch input:checked + .slider{background:var(--mint)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
+
+.tier-title{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--ink);
+  margin:26px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.tier-title .stars{color:var(--gold);letter-spacing:2px;font-size:16px}
+.tier-title .desc{
+  font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;
+  color:var(--ink-faint);letter-spacing:0;margin-left:6px;
+}
+
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.game-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:20px;cursor:pointer;text-align:left;
+  transition:transform .22s, box-shadow .22s, border-color .22s;
+  position:relative;overflow:hidden;font-family:'Inter',sans-serif;
+}
+.game-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gold-light)}
+.game-card .gc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.game-card .gc-ico{font-size:32px;line-height:1}
+.game-card .gc-stars{font-size:12px;color:var(--gold);letter-spacing:1px}
+.game-card h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.25}
+.game-card p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.game-card .gc-tag{
+  margin-top:12px;display:inline-block;font-size:10.5px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:4px 10px;
+  border-radius:999px;color:var(--ink-soft);background:#f1ece0;border:1px solid var(--line);
+}
+.game-card.completed{border-color:var(--mint);background:linear-gradient(180deg,#fff,#f5fbf7)}
+.game-card.completed::after{
+  content:"✓";position:absolute;top:16px;right:16px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--mint);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;
+}
+.game-card .gc-best{
+  position:absolute;bottom:16px;right:18px;
+  font-size:11px;font-weight:700;color:var(--gold);
+}
+
+#gameView{display:none}
+#gameView.active{display:block}
+.gv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.btn-back{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;
+  padding:9px 16px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink-soft);border-radius:10px;cursor:pointer;transition:.2s;
+}
+.btn-back:hover{color:var(--ink);border-color:var(--gold-light)}
+.gv-stats{display:flex;align-items:center;gap:14px}
+.hearts{font-size:17px;letter-spacing:2px}
+.score-chip{
+  font-weight:800;font-size:14px;color:var(--gold);
+  background:#fdf6e6;border:1px solid var(--gold-pale);
+  padding:7px 14px;border-radius:999px;
+}
+.gv-title{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--ink);margin-bottom:6px}
+.gv-sub{font-size:13px;color:var(--ink-faint);margin-bottom:16px}
+.bar{height:6px;background:#efe6d2;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#8a6530);transition:width .35s ease}
+.board{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:32px 26px;min-height:300px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;justify-content:center;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.prompt{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:clamp(20px,4vw,26px);text-align:center;
+  line-height:1.5;color:var(--ink);margin-bottom:26px;
+}
+.prompt .gap{
+  display:inline-block;min-width:80px;border-bottom:3px dotted var(--gold);
+  color:var(--gold);padding:0 10px 2px;animation:pulseGap 1.4s infinite;
+}
+@keyframes pulseGap{0%,100%{opacity:1}50%{opacity:.35}}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.opt{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:17px;
+  padding:18px 12px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#fffdfa,#f7f1e3);color:var(--ink);
+  cursor:pointer;transition:transform .15s, box-shadow .15s, background .2s, border-color .2s;
+}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 20px rgba(176,133,69,.18)}
+.opt:active:not(:disabled){transform:translateY(0)}
+.opt:disabled{cursor:default}
+.opt.correct{background:linear-gradient(180deg,#e6f4ec,#cfe9dc);border-color:var(--mint);color:var(--mint);box-shadow:0 0 0 3px rgba(61,122,95,.15)}
+.opt.wrong{background:linear-gradient(180deg,#fbebed,#f4d7db);border-color:var(--rose);color:var(--rose)}
+.tf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:460px;margin:0 auto}
+.tf-btn{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:16px;
+  letter-spacing:.5px;padding:24px 12px;border-radius:16px;
+  border:2px solid var(--line);background:#fff;cursor:pointer;
+  transition:transform .15s, box-shadow .15s, border-color .2s, background .2s;
+}
+.tf-btn .tf-ico{display:block;font-size:26px;margin-bottom:6px}
+.tf-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.tf-btn.t{color:var(--mint)}
+.tf-btn.t:hover:not(:disabled){border-color:var(--mint);background:#f3faf6}
+.tf-btn.f{color:var(--rose)}
+.tf-btn.f:hover:not(:disabled){border-color:var(--rose);background:#fdf3f4}
+.tf-btn:disabled{cursor:default;opacity:.75}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.match-grid{grid-template-columns:repeat(3,1fr)}}
+.mcard{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:14.5px;
+  padding:18px 8px;border-radius:14px;border:1px solid var(--line);
+  cursor:pointer;transition:transform .15s, box-shadow .15s, background .2s, opacity .3s;
+  line-height:1.15;text-align:center;background:#fffdfa;color:var(--ink);
+}
+.mcard.left{background:linear-gradient(180deg,#eef5f1,#dff0e7);color:var(--mint);border-color:#bcded0}
+.mcard.right{background:linear-gradient(180deg,#f4eff8,#ebdff2);color:var(--plum);border-color:#d6c5e3}
+.mcard:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.mcard.sel{outline:3px solid var(--gold);outline-offset:2px}
+.mcard.matched{opacity:.28;cursor:default;transform:scale(.95)}
+.sort-word{
+  text-align:center;font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(28px,6vw,42px);color:var(--ink);margin-bottom:8px;
+  background:linear-gradient(180deg,#fdf6e6,#f5ead0);border:1px solid var(--gold-pale);
+  border-radius:14px;padding:12px 26px;display:inline-block;
+}
+.sort-word-wrap{text-align:center;margin-bottom:26px}
+.sort-hint{text-align:center;font-size:13px;color:var(--ink-faint);margin-bottom:22px;font-style:italic}
+.sort-progress{text-align:center;font-size:12px;color:var(--ink-faint);margin-bottom:14px;font-weight:600;letter-spacing:.5px}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.basket{
+  border:2px solid var(--line);background:#fff;border-radius:16px;
+  padding:20px 10px;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:transform .15s, box-shadow .15s, border-color .2s, background .2s;
+}
+.basket:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.basket .b-label{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;display:block;margin-bottom:4px}
+.basket .b-sub{font-size:11.5px;font-weight:600;color:var(--ink-faint);letter-spacing:.5px}
+.basket.b1{color:var(--mint)}
+.basket.b1:hover:not(:disabled){border-color:var(--mint);background:#f4fbf7}
+.basket.b2{color:var(--sky)}
+.basket.b2:hover:not(:disabled){border-color:var(--sky);background:#f3f8fd}
+.basket.b3{color:var(--plum)}
+.basket.b3:hover:not(:disabled){border-color:var(--plum);background:#f8f4fb}
+.basket:disabled{cursor:default;opacity:.8}
+.built-area{
+  min-height:72px;border:2px dashed var(--line-strong);border-radius:16px;
+  padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;
+  align-items:center;justify-content:center;background:#fffdfa;transition:border-color .2s;
+}
+.built-area.active{border-color:var(--gold);background:#fdf9ef}
+.built-area .ph{font-size:13.5px;color:var(--ink-faint);font-style:italic}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:16px;
+  padding:12px 18px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#fffdfa,#f5efe0);color:var(--ink);
+  cursor:pointer;transition:transform .15s, box-shadow .15s, background .2s;
+}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.tile.placed{background:linear-gradient(180deg,#2d3a60,#1b2540);color:#fff;border-color:var(--ink)}
+.tile.ok{background:linear-gradient(180deg,#3d7a5f,#2f6049)!important;border-color:var(--mint)!important;color:#fff!important}
+.tile.no{background:linear-gradient(180deg,#b23a48,#8f2d3a)!important;border-color:var(--rose)!important;color:#fff!important}
+.flying-stage{
+  position:relative;height:340px;border-radius:16px;
+  background:linear-gradient(180deg,#fdfaf3,#f5eedd);
+  border:1px solid var(--line);overflow:hidden;margin-bottom:6px;
+}
+.flying-stage .stage-prompt{
+  position:absolute;top:14px;left:0;right:0;text-align:center;
+  font-family:'Playfair Display',serif;font-size:clamp(16px,2.4vw,19px);
+  color:var(--ink);padding:0 16px;z-index:2;pointer-events:none;
+}
+.fly-wrapper{position:absolute;z-index:1}
+.fly-chip{
+  font-family:'Inter',sans-serif;font-weight:700;
+  font-size:clamp(15px,2.4vw,19px);padding:14px 22px;border-radius:999px;
+  border:2px solid var(--gold-light);
+  background:linear-gradient(180deg,#fff,#fdf4e0);
+  color:var(--ink);cursor:pointer;
+  box-shadow:0 6px 18px rgba(176,133,69,.2);
+  transition:transform .15s, box-shadow .15s;
+}
+.fly-chip:hover{transform:scale(1.05);box-shadow:0 8px 22px rgba(176,133,69,.32)}
+.fly-chip.correct{background:linear-gradient(180deg,#3d7a5f,#2f6049);color:#fff;border-color:var(--mint)}
+.fly-chip.wrong{background:linear-gradient(180deg,#b23a48,#8f2d3a);color:#fff;border-color:var(--rose)}
+.fly-chip.shrinking{animation:shrinkOut 6s linear forwards}
+@keyframes shrinkOut{
+  0%{transform:scale(1);opacity:1}
+  70%{transform:scale(.85);opacity:1}
+  100%{transform:scale(.4);opacity:0}
+}
+@keyframes floatA{0%{transform:translate(0,0)}100%{transform:translate(18px,-14px)}}
+@keyframes floatB{0%{transform:translate(0,0)}100%{transform:translate(-20px,12px)}}
+@keyframes floatC{0%{transform:translate(0,0)}100%{transform:translate(14px,16px)}}
+.fly-wrapper.fA{animation:floatA 2.8s ease-in-out infinite alternate}
+.fly-wrapper.fB{animation:floatB 3.4s ease-in-out infinite alternate}
+.fly-wrapper.fC{animation:floatC 3.1s ease-in-out infinite alternate}
+.timer-bar{height:6px;background:#efe6d2;border-radius:99px;overflow:hidden;margin-bottom:14px;display:none}
+.timer-bar.on{display:block}
+.timer-bar .fill{height:100%;width:100%;background:linear-gradient(90deg,#8eb183,#d4b178,#b23a48);transition:width .1s linear;border-radius:99px}
+.fb{
+  text-align:center;font-size:14.5px;font-weight:600;
+  min-height:58px;padding:14px 18px;border-radius:14px;
+  display:flex;flex-direction:column;justify-content:center;line-height:1.55;
+}
+.fb.ok{background:#eaf5ee;color:var(--mint);border:1px solid #c6e2d2}
+.fb.no{background:#fbebed;color:var(--rose);border:1px solid #f0ccd1}
+.fb .ans{display:block;margin-top:4px;color:var(--ink);font-weight:700;font-size:14px}
+.fb .tip{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-faint);font-weight:500}
+@keyframes shakeX{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-10px)}
+  40%{transform:translateX(10px)}
+  60%{transform:translateX(-6px)}
+  80%{transform:translateX(6px)}
+}
+
+/* ============ SPEAKING ============ */
+.sp-group{margin-bottom:26px}
+.sp-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sp-badge{
+  font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;border:1px solid;
+}
+.sp-badge.g{color:var(--mint);background:#eef7f1;border-color:#c6e2d2}
+.sp-badge.o{color:#a06a1e;background:#fdf5e5;border-color:#efd9a6}
+.sp-badge.r{color:var(--rose);background:#fdf1f2;border-color:#f0ccd1}
+.sp-head h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink)}
+.sp-head .sp-note{font-size:12.5px;color:var(--ink-faint);font-weight:500;margin-left:auto}
+
+.q-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.q-item{
+  border:1px solid var(--line);border-radius:14px;
+  padding:16px 52px 16px 18px;
+  background:linear-gradient(180deg,#fffdfa,#fbf7ee);
+  font-size:15px;color:var(--ink);font-weight:600;
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+  cursor:pointer;position:relative;
+}
+.q-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--gold-light)}
+.q-item .q-en{line-height:1.45}
+.q-audio{
+  position:absolute;
+  right:12px;top:12px;
+  width:34px;height:34px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+  z-index:2;
+}
+.q-audio:hover{background:var(--gold-pale);border-color:var(--gold-light);transform:scale(1.08)}
+.q-audio.playing{background:var(--mint);color:#fff;border-color:var(--mint);animation:pulseAudio 1s infinite}
+@keyframes pulseAudio{0%,100%{box-shadow:0 0 0 0 rgba(61,122,95,.4)}50%{box-shadow:0 0 0 6px rgba(61,122,95,0)}}
+.q-ru-wrap{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  display:none;
+}
+.q-item.shown .q-ru-wrap{display:block;animation:rise .25s ease}
+.q-ru-hint{
+  font-size:11.5px;color:var(--ink-faint);font-style:italic;
+  font-weight:600;letter-spacing:.3px;
+}
+.q-ru{
+  font-size:13.5px;color:var(--ink-soft);font-weight:500;
+  font-style:italic;margin-top:4px;
+}
+
+.role-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.role{
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  background:linear-gradient(160deg,#fffdfa,#f7f1e3);
+  position:relative;overflow:hidden;
+}
+.role::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold),var(--gold-light))}
+.role h5{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.role ul{margin-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.role ul li{margin-bottom:4px}
+
+/* =========================================================
+   VOCABULARY THEME (Family / Daily routine)
+   Cool teal palette so it's clearly lexical, not grammatical
+   ========================================================= */
+.section.vocab{
+  --gold:#0d7377;
+  --gold-light:#4db6ac;
+  --gold-pale:#b2dfdb;
+  --line:#cfe4e3;
+  --line-strong:#a8d5d3;
+  --ink-soft:#3d5a5c;
+  --ink-faint:#7a9a9c;
+  --plum:#2a7c7c;
+  --paper:#ffffff;
+  padding:16px;
+  margin:-16px;
+  border-radius:28px;
+  background:
+    linear-gradient(180deg, rgba(224,242,241,.65), rgba(224,242,241,.12)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230d7377' stroke-width='0.6' stroke-opacity='0.22'%3E%3Cpath d='M36 0 L72 36 L36 72 L0 36 Z'/%3E%3Cpath d='M36 18 L54 36 L36 54 L18 36 Z'/%3E%3Ccircle cx='36' cy='36' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed;
+}
+.section.vocab .sec-num{
+  background:linear-gradient(135deg,#0d7377,#2a9d8f);
+  box-shadow:0 4px 12px rgba(13,115,119,.28);
+}
+.section.vocab .card::before{
+  background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-light));
+}
+.section.vocab .tbl th{
+  background:linear-gradient(180deg,#d9eeed,#c5e5e3);
+  color:#0d7377;border-bottom-color:var(--line-strong);
+}
+.section.vocab .tbl td{background:#fcfffe}
+.section.vocab .box.tip{background:#eef7f6;border-color:var(--mint);color:#0d7377}
+.section.vocab .use{border-left-color:var(--gold)}
+
+.voc-section-title{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:17px;
+  color:var(--ink);
+  margin:22px 0 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--line);
+}
+.voc-section-title:first-child{margin-top:0}
+.voc-section-title .vt-ico{font-size:20px}
+.voc-section-title .vt-count{
+  margin-left:auto;
+  font-family:'Inter',sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--ink-faint);
+  letter-spacing:.5px;
+}
+
+.voc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:12px;
+}
+.voc-card{
+  background:linear-gradient(180deg,#ffffff,#f2fbfa);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 12px 16px;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .2s, box-shadow .2s, border-color .2s, background .2s;
+  font-family:'Inter',sans-serif;
+  position:relative;
+  overflow:hidden;
+}
+.voc-card::after{
+  content:"🔊";
+  position:absolute;
+  top:8px;right:10px;
+  font-size:11px;
+  opacity:.25;
+  transition:.2s;
+}
+.voc-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 22px rgba(13,115,119,.16);
+  border-color:var(--gold-light);
+  background:linear-gradient(180deg,#ffffff,#e6f6f4);
+}
+.voc-card:hover::after{opacity:.9}
+.voc-card.playing{
+  border-color:var(--mint);
+  background:linear-gradient(180deg,#e6f6f4,#d1efec);
+}
+.voc-emoji{
+  font-size:38px;line-height:1;
+  margin-bottom:10px;
+  display:block;
+}
+.voc-en{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:17px;
+  color:var(--ink);
+  margin-bottom:4px;
+  line-height:1.2;
+}
+.voc-ru{
+  font-size:13px;
+  color:var(--ink-faint);
+  font-style:italic;
+  font-weight:500;
+  line-height:1.3;
+}
+
+/* FOOTER */
+footer.bottom{
+  text-align:center;padding:40px 12px 10px;font-size:12.5px;
+  color:var(--ink-faint);letter-spacing:.5px;
+}
+footer.bottom .author{
+  font-family:'Playfair Display',serif;font-size:14px;
+  color:var(--gold);font-weight:500;letter-spacing:1px;font-style:italic;
+  margin-top:6px;
+}
+
+@media(max-width:600px){
+  .wrap{padding:16px 14px 60px}
+  .card{padding:20px 16px 22px;border-radius:16px}
+  .board{padding:24px 16px}
+  .use-grid,.feature-grid,.game-grid,.q-list,.role-cards,.spell{gap:12px}
+  .match-grid{grid-template-columns:repeat(2,1fr)}
+  nav.tabs{gap:4px;padding:5px;width:100%;justify-content:center}
+  nav.tabs button{padding:10px 14px;font-size:13px}
+  .tf-row{grid-template-columns:1fr}
+  .baskets{grid-template-columns:1fr}
+  .flying-stage{height:400px}
+  .voc-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .voc-emoji{font-size:32px}
+  .voc-en{font-size:15px}
+  .voc-ru{font-size:12px}
+  .section.vocab{padding:10px;margin:-10px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Grammar &amp; Vocabulary · Level A1–B1</div>
+    <h1>Present <em>Simple</em></h1>
+    <div class="divider"><span>◆ ◆ ◆</span></div>
+    <p class="sub">A complete interactive course — grammar, vocabulary, games and speaking practice.</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="home"><span class="tb-ico">⌂</span>Home</button>
+    <button data-tab="theory"><span class="tb-ico">✎</span>Theory</button>
+    <button data-tab="games"><span class="tb-ico">♟</span>Games</button>
+    <button data-tab="speaking"><span class="tb-ico">❝</span>Speaking</button>
+    <button class="vocab-tab" data-tab="family"><span class="tb-ico">👨‍👩‍👧</span>Family</button>
+    <button class="vocab-tab" data-tab="routine"><span class="tb-ico">☀️</span>Daily routine</button>
+  </nav>
+
+  <!-- HOME -->
+  <section class="section active" id="sec-home">
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">i</div>
+        <div>
+          <h2>Welcome</h2>
+          <div class="sub">Choose your path through the Present Simple</div>
+        </div>
+      </div>
+      <p style="margin-bottom:22px">
+        This course follows the <span class="hl">Cambridge</span> and <span class="hl">Oxford</span> approach:
+        first you understand <em>what the tense means</em>, then you study its <em>form</em>,
+        then you <em>practise</em> it through graded games and finally you <em>speak</em>.
+        The vocabulary tabs — <strong>Family</strong> and <strong>Daily routine</strong> — give you
+        the words you need to talk about these topics fluently.
+      </p>
+
+      <div class="feature-grid">
+        <button class="feature" onclick="switchTab('theory')">
+          <div class="fnum">01 / LEARN</div>
+          <div class="fico">✎</div>
+          <h3>Theory</h3>
+          <p>Uses, form, spelling rules, adverbs of frequency and time expressions — all with clear tables and diagrams.</p>
+          <div class="farrow">Open theory →</div>
+        </button>
+        <button class="feature" onclick="switchTab('games')">
+          <div class="fnum">02 / PRACTISE</div>
+          <div class="fico">♟</div>
+          <h3>Games</h3>
+          <p>Fifteen graded activities. Affirmative, negative and interrogative forms practised separately — from recognition to speed.</p>
+          <div class="farrow">Open games →</div>
+        </button>
+        <button class="feature" onclick="switchTab('speaking')">
+          <div class="fnum">03 / SPEAK</div>
+          <div class="fico">❝</div>
+          <h3>Speaking</h3>
+          <p>Listen, repeat, and speak. Warm-ups, pair interviews, role-play cards and discussion prompts — all with audio.</p>
+          <div class="farrow">Open speaking →</div>
+        </button>
+      </div>
+
+      <div class="feature-grid" style="margin-top:20px">
+        <button class="feature" onclick="switchTab('family')">
+          <div class="fnum">04 / VOCABULARY</div>
+          <div class="fico">👨‍👩‍👧</div>
+          <h3>Family &amp; Relations</h3>
+          <p>Illustrated vocabulary for describing your family — 24 words with translations and audio.</p>
+          <div class="farrow">Open vocabulary →</div>
+        </button>
+        <button class="feature" onclick="switchTab('routine')">
+          <div class="fnum">05 / VOCABULARY</div>
+          <div class="fico">☀️</div>
+          <h3>Daily Routine</h3>
+          <p>18 illustrated verbs and phrases for describing your day — from waking up to falling asleep.</p>
+          <div class="farrow">Open vocabulary →</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">✦</div>
+        <div>
+          <h2>How to use this course</h2>
+          <div class="sub">Recommended path</div>
+        </div>
+      </div>
+      <table class="tbl">
+        <tr><th>Stage</th><th>What to do</th><th>Time</th></tr>
+        <tr>
+          <td><strong>1. Read</strong></td>
+          <td class="en">Study the Theory section. Pay special attention to the spelling rules and the position of adverbs.</td>
+          <td>10–15 min</td>
+        </tr>
+        <tr>
+          <td><strong>2. Play</strong></td>
+          <td class="en">Work through the games tier by tier. Each tense form (positive → negative → question) has its own game.</td>
+          <td>25–30 min</td>
+        </tr>
+        <tr>
+          <td><strong>3. Speak</strong></td>
+          <td class="en">Use the Speaking section — listen to each sentence first, then say it aloud, then check the translation.</td>
+          <td>15–20 min</td>
+        </tr>
+        <tr>
+          <td><strong>4. Expand</strong></td>
+          <td class="en">Explore the Family and Daily routine vocabulary tabs. Click any card to hear the pronunciation.</td>
+          <td>10 min</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- THEORY -->
+  <section class="section" id="sec-theory">
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <div>
+          <h2>Meaning &amp; Use</h2>
+          <div class="sub">When do we use the Present Simple?</div>
+        </div>
+      </div>
+      <p style="margin-bottom:18px">
+        The Present Simple describes things that are <span class="hl">generally true</span>,
+        <span class="hl">happen regularly</span> or are <span class="hl">permanent</span>.
+        It does not describe what is happening right now.
+      </p>
+
+      <div class="use-grid">
+        <div class="use u1">
+          <span class="ico">🔁</span>
+          <h4>Habits &amp; Routines</h4>
+          <div class="ex">I <b>wake up</b> at seven.<br>My mother <b>cooks</b> dinner every evening.</div>
+        </div>
+        <div class="use u2">
+          <span class="ico">🌍</span>
+          <h4>Facts &amp; Truths</h4>
+          <div class="ex">Water <b>boils</b> at 100 °C.<br>The sun <b>rises</b> in the east.</div>
+        </div>
+        <div class="use u3">
+          <span class="ico">🕑</span>
+          <h4>Timetables</h4>
+          <div class="ex">The train <b>leaves</b> at 6:15.<br>The film <b>starts</b> at eight.</div>
+        </div>
+        <div class="use u4">
+          <span class="ico">💭</span>
+          <h4>Feelings &amp; Opinions</h4>
+          <div class="ex">I <b>love</b> chocolate.<br>He <b>doesn't like</b> coffee.</div>
+        </div>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">◆ Tip</div>
+        <p>If you can add <em>“every day”</em>, <em>“usually”</em> or <em>“on Mondays”</em> to the sentence and it still makes sense — you probably need the Present Simple.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div>
+          <h2>Form</h2>
+          <div class="sub">Positive · Negative · Question</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin:6px 0 8px">Positive</h3>
+      <table class="tbl">
+        <tr><th>Subject</th><th>Verb</th><th>Example</th></tr>
+        <tr>
+          <td>I / you / we / they</td>
+          <td class="en">verb (base form)</td>
+          <td class="en">My parents <strong>walk</strong> the dog.</td>
+        </tr>
+        <tr>
+          <td>he / she / it</td>
+          <td class="en">verb + <strong>-s</strong></td>
+          <td class="en">My sister <strong>walks</strong> the dog.</td>
+        </tr>
+      </table>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 8px">Negative</h3>
+      <table class="tbl">
+        <tr><th>Subject</th><th>Helper</th><th>Example</th></tr>
+        <tr>
+          <td>I / you / we / they</td>
+          <td class="en">do not / don't</td>
+          <td class="en">I <strong>don't cook</strong> dinner.</td>
+        </tr>
+        <tr>
+          <td>he / she / it</td>
+          <td class="en">does not / doesn't</td>
+          <td class="en">He <strong>doesn't cook</strong> dinner.</td>
+        </tr>
+      </table>
+
+      <div class="box warn">
+        <div class="box-title">◆ Remember</div>
+        <p>After <span class="mono">don't</span> and <span class="mono">doesn't</span> the main verb has <strong>no -s</strong>:</p>
+        <p><span class="bad">She doesn't cooks</span> → <span class="good">She doesn't cook</span></p>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 8px">Questions</h3>
+      <table class="tbl">
+        <tr><th>Helper</th><th>Subject</th><th>Verb</th><th>Example</th></tr>
+        <tr>
+          <td class="en"><strong>Do</strong></td>
+          <td>I / you / we / they</td>
+          <td>base form</td>
+          <td class="en"><strong>Do</strong> you <strong>help</strong> at home?</td>
+        </tr>
+        <tr>
+          <td class="en"><strong>Does</strong></td>
+          <td>he / she / it</td>
+          <td>base form</td>
+          <td class="en"><strong>Does</strong> she <strong>help</strong> at home?</td>
+        </tr>
+      </table>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 8px">Short answers</h3>
+      <table class="tbl">
+        <tr><th>Question</th><th>Yes</th><th>No</th></tr>
+        <tr>
+          <td class="en">Do you walk the dog?</td>
+          <td class="en">Yes, I <strong>do</strong>.</td>
+          <td class="en">No, I <strong>don't</strong>.</td>
+        </tr>
+        <tr>
+          <td class="en">Does he walk the dog?</td>
+          <td class="en">Yes, he <strong>does</strong>.</td>
+          <td class="en">No, he <strong>doesn't</strong>.</td>
+        </tr>
+      </table>
+
+      <div class="box tip">
+        <div class="box-title">◆ Word order</div>
+        <p><strong>Wh- + do/does + subject + verb?</strong></p>
+        <p class="en">What <strong>do</strong> you <strong>do</strong> at the weekend? · How often <strong>does</strong> she <strong>wash</strong> the dishes?</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div>
+          <h2>Spelling</h2>
+          <div class="sub">Adding -s / -es to he · she · it</div>
+        </div>
+      </div>
+
+      <div class="spell">
+        <div class="spell-item">
+          <div class="rule">Most verbs</div>
+          <div class="res">cook → cook<b>s</b></div>
+          <div class="note">help → helps · read → reads · walk → walks · live → lives</div>
+        </div>
+        <div class="spell-item">
+          <div class="rule">-ch · -sh · -ss · -x · -o</div>
+          <div class="res">watch → watch<b>es</b></div>
+          <div class="note">wash → washes · go → goes · do → does · finish → finishes</div>
+        </div>
+        <div class="spell-item">
+          <div class="rule">Consonant + y</div>
+          <div class="res">tidy → tid<b>ies</b></div>
+          <div class="note">study → studies · fly → flies · try → tries · carry → carries</div>
+        </div>
+        <div class="spell-item">
+          <div class="rule">Irregular</div>
+          <div class="res">have → <b>has</b></div>
+          <div class="note">The only truly irregular form in Present Simple.</div>
+        </div>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">◆ Careful with -y</div>
+        <p>If there is a <strong>vowel + y</strong>, just add -s: <span class="good">play → plays</span>, <span class="good">buy → buys</span>.</p>
+        <p>If it is a <strong>consonant + y</strong>, change y to i and add -es: <span class="good">tidy → tidies</span>, <span class="good">study → studies</span>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <div>
+          <h2>Adverbs of Frequency</h2>
+          <div class="sub">How often?</div>
+        </div>
+      </div>
+
+      <div class="freq-scale">
+        <div class="step s1">always<span>100%</span></div>
+        <div class="step s2">usually<span>90%</span></div>
+        <div class="step s3">often<span>70%</span></div>
+        <div class="step s4">sometimes<span>50%</span></div>
+        <div class="step s5">rarely<span>20%</span></div>
+        <div class="step s6">never<span>0%</span></div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px">Position in the sentence</h3>
+      <table class="tbl">
+        <tr><th>Rule</th><th>Example</th></tr>
+        <tr>
+          <td>Before the <strong>main verb</strong></td>
+          <td class="en">I <strong>always</strong> do the washing up after dinner.</td>
+        </tr>
+        <tr>
+          <td>After the verb <strong>be</strong></td>
+          <td class="en">She <strong>is never</strong> late.</td>
+        </tr>
+        <tr>
+          <td>Between the <strong>helper</strong> and the main verb</td>
+          <td class="en">He <strong>doesn't usually</strong> eat breakfast.</td>
+        </tr>
+      </table>
+
+      <div class="box tip">
+        <div class="box-title">◆ Memory trick</div>
+        <p><em>“Before the verb, after be.”</em> This covers 90% of all cases.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">5</div>
+        <div>
+          <h2>Time Expressions</h2>
+          <div class="sub">Words that often appear with the Present Simple</div>
+        </div>
+      </div>
+
+      <table class="tbl">
+        <tr><th>every …</th><th>on …</th><th>at / in …</th></tr>
+        <tr>
+          <td class="en">every day<br>every week<br>every summer</td>
+          <td class="en">on Mondays<br>on Friday mornings<br>on my birthday</td>
+          <td class="en">at the weekend<br>in the morning<br>in July<br>at night</td>
+        </tr>
+      </table>
+
+      <table class="tbl">
+        <tr><th>Other common expressions</th><th>Example</th></tr>
+        <tr><td class="en">once / twice / three times a week</td><td class="en">I do the laundry <strong>twice a week</strong>.</td></tr>
+        <tr><td class="en">hardly ever</td><td class="en">She <strong>hardly ever</strong> watches TV.</td></tr>
+        <tr><td class="en">from time to time</td><td class="en">We eat out <strong>from time to time</strong>.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">!</div>
+        <div>
+          <h2>Common Mistakes</h2>
+          <div class="sub">What to avoid</div>
+        </div>
+      </div>
+      <div class="box mistake">
+        <div class="box-title">✕ Mistake 1 — forgetting the -s</div>
+        <p><span class="bad">My brother walk the dog.</span> → <span class="good">My brother walks the dog.</span></p>
+      </div>
+      <div class="box mistake">
+        <div class="box-title">✕ Mistake 2 — double -s after doesn't</div>
+        <p><span class="bad">She doesn't likes tea.</span> → <span class="good">She doesn't like tea.</span></p>
+      </div>
+      <div class="box mistake">
+        <div class="box-title">✕ Mistake 3 — -s after does in questions</div>
+        <p><span class="bad">Does your mother cooks dinner?</span> → <span class="good">Does your mother cook dinner?</span></p>
+      </div>
+      <div class="box mistake">
+        <div class="box-title">✕ Mistake 4 — wrong position of adverbs</div>
+        <p><span class="bad">I do always the washing up.</span> → <span class="good">I always do the washing up.</span></p>
+      </div>
+      <div class="box mistake">
+        <div class="box-title">✕ Mistake 5 — mixing do / does</div>
+        <p><span class="bad">Do your sister help with the chores?</span> → <span class="good">Does your sister help with the chores?</span></p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GAMES -->
+  <section class="section" id="sec-games">
+
+    <div id="gamesMap">
+      <div class="games-toolbar">
+        <div class="gt-label">
+          <label class="switch">
+            <input type="checkbox" id="timerToggle">
+            <span class="slider"></span>
+          </label>
+          <span>Timer mode — adds a time limit to Quiz, Flying and Boss games</span>
+        </div>
+        <div class="gt-label" id="progressLabel">0 / 15 completed</div>
+      </div>
+
+      <div class="tier-title">
+        <span class="stars">★</span> Foundation <span class="desc">· recognise the form · A1–A2 vocabulary</span>
+      </div>
+      <div class="game-grid" id="tier1"></div>
+
+      <div class="tier-title">
+        <span class="stars">★★</span> Core <span class="desc">· produce the form · A2–B1 vocabulary</span>
+      </div>
+      <div class="game-grid" id="tier2"></div>
+
+      <div class="tier-title">
+        <span class="stars">★★★</span> Challenge <span class="desc">· word order &amp; speed · B1 vocabulary</span>
+      </div>
+      <div class="game-grid" id="tier3"></div>
+    </div>
+
+    <div id="gameView">
+      <div class="gv-top">
+        <button class="btn-back" onclick="exitGame()">← Back to games</button>
+        <div class="gv-stats">
+          <div class="hearts" id="gHearts">❤️❤️❤️</div>
+          <div class="score-chip">★ <span id="gScore">0</span></div>
+        </div>
+      </div>
+      <div class="gv-title" id="gTitle"></div>
+      <div class="gv-sub" id="gSub"></div>
+      <div class="bar"><div class="bar-fill" id="gBar"></div></div>
+      <div class="timer-bar" id="gTimer"><div class="fill" id="gTimerFill"></div></div>
+      <div class="board" id="gBoard"></div>
+      <div class="fb" id="gFb"></div>
+    </div>
+
+  </section>
+
+  <!-- SPEAKING -->
+  <section class="section" id="sec-speaking">
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">❝</div>
+        <div>
+          <h2>Speaking Practice</h2>
+          <div class="sub">All activities are in English · grouped by ability level</div>
+        </div>
+      </div>
+      <p>
+        <strong>How to use:</strong> click the 🔊 button to listen to the English sentence
+        (British pronunciation). Repeat it aloud. Then tap anywhere on the card to reveal
+        the Russian translation and check your understanding.
+      </p>
+    </div>
+
+    <!-- FOUNDATION -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge g">Foundation</span>
+        <h3>Warm-up &amp; Drilling</h3>
+        <span class="sp-note">Pairs · 5–8 min</span>
+      </div>
+      <p style="margin-bottom:14px">
+        <strong>Task:</strong> Listen to each question, then ask it to your partner.
+        Answer in full sentences. Then swap roles.
+      </p>
+      <div class="q-list" id="speak-found"></div>
+    </div>
+
+    <!-- CORE -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge o">Core</span>
+        <h3>Pair Interview</h3>
+        <span class="sp-note">Pairs · 10–12 min</span>
+      </div>
+      <p style="margin-bottom:14px">
+        <strong>Task:</strong> Interview your partner about their family and household chores.
+        Take notes. Then report back: <em>“Maria's mother usually cooks dinner…”</em>
+      </p>
+
+      <div class="role-cards">
+        <div class="role">
+          <h5>🎤 Student A — Interviewer</h5>
+          <ul>
+            <li>Ask about chores, family members, daily routines.</li>
+            <li>Use: <em>What time…? How often…? Does your mother…? Do your parents…?</em></li>
+            <li>Ask at least one follow-up question.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>🗣 Student B — Interviewee</h5>
+          <ul>
+            <li>Answer in complete sentences.</li>
+            <li>Use adverbs: <em>always, usually, sometimes, never</em>.</li>
+            <li>Add one detail the interviewer didn't ask for.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORE 2 -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge o">Core</span>
+        <h3>Find Someone Who…</h3>
+        <span class="sp-note">Whole class · 10 min</span>
+      </div>
+      <p style="margin-bottom:14px">
+        <strong>Task:</strong> Walk around the classroom. Ask questions until you find
+        a person who matches each statement. Write their name.
+      </p>
+
+      <table class="tbl">
+        <tr><th>Find someone who…</th><th>Question to ask</th><th>Name</th></tr>
+        <tr><td class="en">…does the washing up every evening</td><td class="en">Do you do the washing up?</td><td></td></tr>
+        <tr><td class="en">…has three or more siblings</td><td class="en">How many brothers and sisters do you have?</td><td></td></tr>
+        <tr><td class="en">…gets up before 6 am</td><td class="en">What time do you get up?</td><td></td></tr>
+        <tr><td class="en">…never walks the dog</td><td class="en">Do you ever walk the dog?</td><td></td></tr>
+        <tr><td class="en">…tidies up every Saturday</td><td class="en">When do you tidy up?</td><td></td></tr>
+        <tr><td class="en">…doesn't help with the chores</td><td class="en">Do you help at home?</td><td></td></tr>
+      </table>
+    </div>
+
+    <!-- CHALLENGE: ROLE-PLAY -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge r">Challenge</span>
+        <h3>Role-play: The Lifestyle Coach</h3>
+        <span class="sp-note">Groups of 3–4 · 15–20 min</span>
+      </div>
+      <p style="margin-bottom:14px">
+        <strong>Task:</strong> One student is a <em>lifestyle coach</em>. The others
+        are clients with different daily habits. The coach asks about routines and
+        gives advice using the Present Simple.
+        <em>“You never do the laundry. Why don't you help your parents more?”</em>
+      </p>
+      <p style="margin-bottom:14px;font-size:13.5px;color:var(--ink-faint);font-style:italic">
+        Choose <strong>1 coach</strong> + <strong>2–3 clients</strong> from the roles below.
+        Rotate roles after 8 minutes.
+      </p>
+
+      <div class="role-cards">
+        <div class="role">
+          <h5>🎯 The Coach</h5>
+          <ul>
+            <li>Ask about chores, sleep, exercise, screen time.</li>
+            <li>Identify 2–3 problems per client.</li>
+            <li>Give advice: <em>don't…, you should…, why don't you…?</em></li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>😴 The Night Owl</h5>
+          <ul>
+            <li>Goes to bed at 2 am.</li>
+            <li>Drinks five coffees a day.</li>
+            <li>Never does any chores.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>📱 The Screen Addict</h5>
+          <ul>
+            <li>Checks their phone every 5 minutes.</li>
+            <li>Doesn't help at home.</li>
+            <li>Says they have no time for anything.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>🧹 The Perfectionist</h5>
+          <ul>
+            <li>Cleans the house three times a day.</li>
+            <li>Never asks for help.</li>
+            <li>Doesn't let anyone else touch the dishes.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>👑 The Only Child</h5>
+          <ul>
+            <li>Parents do everything at home.</li>
+            <li>Doesn't know how to cook or do laundry.</li>
+            <li>Thinks chores are boring.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>⚽ The Sports Fanatic</h5>
+          <ul>
+            <li>Trains twice a day, every day.</li>
+            <li>Comes home exhausted.</li>
+            <li>Says sport is more important than chores.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>📚 The Bookworm</h5>
+          <ul>
+            <li>Reads for three hours every evening.</li>
+            <li>Forgets about the washing up.</li>
+            <li>Says reading is “real work”.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h5>🎮 The Gamer</h5>
+          <ul>
+            <li>Plays video games until midnight.</li>
+            <li>Doesn't tidy up their room.</li>
+            <li>Says they will help “later”.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHALLENGE 2 -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge r">Challenge</span>
+        <h3>Discussion Prompts</h3>
+        <span class="sp-note">Small groups · 10 min</span>
+      </div>
+      <p style="margin-bottom:14px">
+        <strong>Task:</strong> Discuss in groups of three or four. Give reasons and examples.
+      </p>
+      <div class="q-list" id="speak-chall"></div>
+    </div>
+
+    <!-- TEACHER NOTES -->
+    <div class="sp-group card">
+      <div class="sp-head">
+        <span class="sp-badge o">Notes</span>
+        <h3>Teacher Notes — Differentiation</h3>
+      </div>
+      <table class="tbl">
+        <tr><th>Group</th><th>Support</th><th>Challenge</th></tr>
+        <tr>
+          <td><strong>Foundation</strong></td>
+          <td class="en">Provide the questions on the board. Allow one-word answers first, then expand into full sentences.</td>
+          <td class="en">Ask them to add an adverb of frequency to every answer.</td>
+        </tr>
+        <tr>
+          <td><strong>Core</strong></td>
+          <td class="en">Give a sentence frame: <em>“My mother usually ___ in the morning.”</em></td>
+          <td class="en">Require follow-up questions: <em>“Why?” “How often exactly?”</em></td>
+        </tr>
+        <tr>
+          <td><strong>Challenge</strong></td>
+          <td class="en">Allow preparation time (2 min) before the role-play. Let them read the roles first.</td>
+          <td class="en">Ban the word <em>“good”</em> — force precise vocabulary.</td>
+        </tr>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ==========================================================
+       FAMILY & RELATIONS (vocabulary)
+       ========================================================== -->
+  <section class="section vocab" id="sec-family">
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">👨‍👩‍👧</div>
+        <div>
+          <h2>Family &amp; Relations</h2>
+          <div class="sub">Illustrated vocabulary · click any card to hear the pronunciation</div>
+        </div>
+      </div>
+      <p style="margin-bottom:6px">
+        Learn the words you need to describe your family. Each card shows an emoji,
+        the English word and its Russian translation. Click the card to listen.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="voc-section-title">
+        <span class="vt-ico">🏠</span> Immediate family
+        <span class="vt-count">8 words</span>
+      </div>
+      <div class="voc-grid" data-cat="immediate"></div>
+
+      <div class="voc-section-title">
+        <span class="vt-ico">🌳</span> Extended family
+        <span class="vt-count">8 words</span>
+      </div>
+      <div class="voc-grid" data-cat="extended"></div>
+
+      <div class="voc-section-title">
+        <span class="vt-ico">💞</span> Relations &amp; connections
+        <span class="vt-count">8 words</span>
+      </div>
+      <div class="voc-grid" data-cat="relations"></div>
+
+      <div class="box tip" style="margin-top:22px">
+        <div class="box-title">◆ Practice idea</div>
+        <p>Describe your own family using the Present Simple. Example: <em>“My mother is a teacher. She cooks dinner every evening. My grandparents live in the countryside.”</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       DAILY ROUTINE (vocabulary)
+       ========================================================== -->
+  <section class="section vocab" id="sec-routine">
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-num">☀️</div>
+        <div>
+          <h2>Daily Routine</h2>
+          <div class="sub">Illustrated vocabulary · click any card to hear the pronunciation</div>
+        </div>
+      </div>
+      <p style="margin-bottom:6px">
+        18 useful verbs and phrases for describing your day — from waking up
+        to falling asleep. Perfect for combining with the Present Simple
+        (e.g. <em>I usually wake up at seven</em>).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="voc-section-title">
+        <span class="vt-ico">🌅</span> Morning
+        <span class="vt-count">6 phrases</span>
+      </div>
+      <div class="voc-grid" data-cat="morning"></div>
+
+      <div class="voc-section-title">
+        <span class="vt-ico">🌞</span> Daytime
+        <span class="vt-count">6 phrases</span>
+      </div>
+      <div class="voc-grid" data-cat="daytime"></div>
+
+      <div class="voc-section-title">
+        <span class="vt-ico">🌙</span> Evening &amp; night
+        <span class="vt-count">6 phrases</span>
+      </div>
+      <div class="voc-grid" data-cat="evening"></div>
+
+      <div class="box tip" style="margin-top:22px">
+        <div class="box-title">◆ Practice idea</div>
+        <p>Chain your routine out loud with a partner. Example: <em>“I wake up at seven, then I have a shower, then I have breakfast. What about you?” — “I get up at eight, then…”</em></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    Present Simple · Interactive Course
+    <div class="author">Yakovleva Anna Alexandrovna</div>
+  </footer>
+
+</div>
+
+<script>
+/* ============= TABS ============= */
+function switchTab(name){
+  document.querySelectorAll('nav.tabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(name !== 'games') exitGame(true);
+}
+document.querySelectorAll('nav.tabs button').forEach(b => {
+  b.addEventListener('click', () => switchTab(b.dataset.tab));
+});
+
+/* ============= SPEECH SYNTHESIS ============= */
+let currentAudioBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  // reset previous
+  if(currentAudioBtn){
+    currentAudioBtn.classList.remove('playing');
+    currentAudioBtn.textContent = currentAudioBtn.dataset.origIcon || '🔊';
+  }
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.92;
+  u.pitch = 1;
+
+  if(btn){
+    btn.dataset.origIcon = btn.dataset.origIcon || btn.textContent;
+    btn.classList.add('playing');
+    btn.textContent = '⏸';
+    currentAudioBtn = btn;
+  }
+
+  u.onend = () => {
+    if(btn){
+      btn.classList.remove('playing');
+      btn.textContent = btn.dataset.origIcon || '🔊';
+    }
+    if(currentAudioBtn === btn) currentAudioBtn = null;
+  };
+  u.onerror = () => {
+    if(btn){
+      btn.classList.remove('playing');
+      btn.textContent = btn.dataset.origIcon || '🔊';
+    }
+  };
+
+  window.speechSynthesis.speak(u);
+}
+
+/* ============= SPEAKING DATA ============= */
+const SPEAK_DATA = {
+  found: [
+    {en:'What time do you usually wake up?',           ru:'Во сколько ты обычно просыпаешься?'},
+    {en:'What do you have for breakfast?',             ru:'Что ты ешь на завтрак?'},
+    {en:'Do you help with the chores at home?',        ru:'Ты помогаешь по дому?'},
+    {en:'How many people are there in your family?',   ru:'Сколько человек в твоей семье?'},
+    {en:'Do you do the washing up or the laundry?',    ru:'Ты моешь посуду или стираешь?'},
+    {en:'How do you get to school or work?',           ru:'Как ты добираешься до школы или работы?'},
+    {en:'What do you do in the evening?',              ru:'Что ты делаешь вечером?'},
+    {en:'How often do you tidy up your room?',         ru:'Как часто ты убираешь свою комнату?'}
+  ],
+  chall: [
+    {en:'Should children help with household chores? Why?',                 ru:'Должны ли дети помогать по дому?'},
+    {en:'Do people today have more or less free time than in the past?',   ru:'У людей сегодня больше или меньше свободного времени?'},
+    {en:'What habits do you think every healthy family has?',              ru:'Какие привычки есть у здоровой семьи?'},
+    {en:'Do routines make life boring, or do they help us?',               ru:'Рутина делает жизнь скучной или помогает?'},
+    {en:'How does your daily routine change at the weekend?',              ru:'Как меняется твой распорядок на выходных?'},
+    {en:'What is one habit you would like to change, and why?',            ru:'Какую привычку ты хотел бы изменить?'}
+  ]
+};
+
+function renderSpeakingLists(){
+  const found = document.getElementById('speak-found');
+  const chall = document.getElementById('speak-chall');
+  const tpl = (item) => `
+    <div class="q-item" onclick="this.classList.toggle('shown')">
+      <button class="q-audio" aria-label="Play"
+        onclick="event.stopPropagation(); speak(this.closest('.q-item').querySelector('.q-en').textContent.trim(), this)">🔊</button>
+      <div class="q-en">${item.en}</div>
+      <div class="q-ru-wrap">
+        <div class="q-ru-hint">◆ Translation</div>
+        <div class="q-ru">${item.ru}</div>
+      </div>
+    </div>`;
+  found.innerHTML = SPEAK_DATA.found.map(tpl).join('');
+  chall.innerHTML = SPEAK_DATA.chall.map(tpl).join('');
+}
+renderSpeakingLists();
+
+/* ============= VOCABULARY DATA ============= */
+const FAMILY_DATA = {
+  immediate: [
+    {emoji:'👩',  en:'mother',       ru:'мама'},
+    {emoji:'👨',  en:'father',       ru:'папа'},
+    {emoji:'👫',  en:'parents',      ru:'родители'},
+    {emoji:'👦',  en:'brother',      ru:'брат'},
+    {emoji:'👧',  en:'sister',       ru:'сестра'},
+    {emoji:'👶',  en:'son',          ru:'сын'},
+    {emoji:'👶',  en:'daughter',     ru:'дочь'},
+    {emoji:'🧒',  en:'child',        ru:'ребёнок'}
+  ],
+  extended: [
+    {emoji:'👵',       en:'grandmother',   ru:'бабушка'},
+    {emoji:'👴',       en:'grandfather',   ru:'дедушка'},
+    {emoji:'👴👵',     en:'grandparents',  ru:'бабушка и дедушка'},
+    {emoji:'👩‍🦰',      en:'aunt',          ru:'тётя'},
+    {emoji:'👨‍🦱',      en:'uncle',         ru:'дядя'},
+    {emoji:'🧑',       en:'cousin',        ru:'двоюродный брат / сестра'},
+    {emoji:'👦',       en:'nephew',        ru:'племянник'},
+    {emoji:'👧',       en:'niece',         ru:'племянница'}
+  ],
+  relations: [
+    {emoji:'👨‍👩‍👧',    en:'family',       ru:'семья'},
+    {emoji:'👨‍👩‍👧‍👦',  en:'relatives',    ru:'родственники'},
+    {emoji:'🤵',       en:'husband',      ru:'муж'},
+    {emoji:'👰',       en:'wife',         ru:'жена'},
+    {emoji:'💑',       en:'partner',      ru:'партнёр'},
+    {emoji:'🧒',       en:'only child',   ru:'единственный ребёнок'},
+    {emoji:'👯',       en:'twins',        ru:'близнецы'},
+    {emoji:'🤝',       en:'best friend',  ru:'лучший друг'}
+  ]
+};
+
+const ROUTINE_DATA = {
+  morning: [
+    {emoji:'⏰',  en:'wake up',           ru:'просыпаться'},
+    {emoji:'🛏️', en:'get up',            ru:'вставать'},
+    {emoji:'🚿',  en:'have a shower',     ru:'принимать душ'},
+    {emoji:'🪥',  en:'brush my teeth',    ru:'чистить зубы'},
+    {emoji:'👕',  en:'get dressed',       ru:'одеваться'},
+    {emoji:'🥣',  en:'have breakfast',    ru:'завтракать'}
+  ],
+  daytime: [
+    {emoji:'🎒',  en:'go to school',      ru:'идти в школу'},
+    {emoji:'💼',  en:'go to work',        ru:'идти на работу'},
+    {emoji:'🥗',  en:'have lunch',        ru:'обедать'},
+    {emoji:'🏠',  en:'come home',         ru:'приходить домой'},
+    {emoji:'📚',  en:'do homework',       ru:'делать домашнюю работу'},
+    {emoji:'🐕',  en:'walk the dog',      ru:'гулять с собакой'}
+  ],
+  evening: [
+    {emoji:'🍽️', en:'have dinner',       ru:'ужинать'},
+    {emoji:'📺',  en:'watch TV',          ru:'смотреть телевизор'},
+    {emoji:'📖',  en:'read a book',       ru:'читать книгу'},
+    {emoji:'🛁',  en:'take a bath',       ru:'принимать ванну'},
+    {emoji:'🛏️', en:'go to bed',         ru:'ложиться спать'},
+    {emoji:'😴',  en:'fall asleep',       ru:'засыпать'}
+  ]
+};
+
+function renderVocab(){
+  const makeCard = (item) => `
+    <button class="voc-card" onclick="speak('${item.en.replace(/'/g, "\\'")}', this)">
+      <span class="voc-emoji">${item.emoji}</span>
+      <div class="voc-en">${item.en}</div>
+      <div class="voc-ru">${item.ru}</div>
+    </button>`;
+
+  document.querySelectorAll('[data-cat="immediate"]')[0].innerHTML =
+    FAMILY_DATA.immediate.map(makeCard).join('');
+  document.querySelectorAll('[data-cat="extended"]')[0].innerHTML =
+    FAMILY_DATA.extended.map(makeCard).join('');
+  document.querySelectorAll('[data-cat="relations"]')[0].innerHTML =
+    FAMILY_DATA.relations.map(makeCard).join('');
+
+  document.querySelectorAll('[data-cat="morning"]')[0].innerHTML =
+    ROUTINE_DATA.morning.map(makeCard).join('');
+  document.querySelectorAll('[data-cat="daytime"]')[0].innerHTML =
+    ROUTINE_DATA.daytime.map(makeCard).join('');
+  document.querySelectorAll('[data-cat="evening"]')[0].innerHTML =
+    ROUTINE_DATA.evening.map(makeCard).join('');
+}
+renderVocab();
+
+/* ============= STATE ============= */
+const STORE_KEY = 'present_simple_site_v3';
+let progress = { completed:{}, best:{} };
+function loadProgress(){
+  try{
+    const r = localStorage.getItem(STORE_KEY);
+    if(r) progress = Object.assign(progress, JSON.parse(r));
+  }catch(e){}
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+
+let timersOn = false;
+document.getElementById('timerToggle').addEventListener('change', e => {
+  timersOn = e.target.checked;
+});
+
+/* ============= GAME DATA ============= */
+const GAMES = [
+
+  /* ============ TIER 1: FOUNDATION ============ */
+  {
+    id:'match', tier:1, icon:'🔗', name:'Match Up', tag:'Subject + verb form',
+    desc:'Match each subject with the correct form of the verb.',
+    type:'match',
+    pairs:[
+      {l:'I', r:'play'},
+      {l:'She', r:'plays'},
+      {l:'We', r:'play'},
+      {l:'Tom', r:'plays'},
+      {l:'They', r:'play'},
+      {l:'My sister', r:'plays'}
+    ]
+  },
+  {
+    id:'tf-aff', tier:1, icon:'✓', name:'True or False: Affirmative', tag:'Spot errors',
+    desc:'Positive sentences. Is the verb form correct?',
+    type:'tf',
+    questions:[
+      {s:'My mother <b>cooks</b> dinner every evening.', a:true,  tip:'mother = she → cooks ✓'},
+      {s:'I <b>washes</b> the dishes after dinner.', a:false, tip:'I → wash (no -s)'},
+      {s:'My grandparents <b>live</b> in the countryside.', a:true,  tip:'they → live ✓'},
+      {s:'My brother <b>walk</b> the dog in the morning.', a:false, tip:'brother = he → walks'},
+      {s:'We <b>do</b> the laundry on Saturdays.', a:true,  tip:'we → do ✓'},
+      {s:'My sister <b>help</b> my mother with the chores.', a:false, tip:'sister = she → helps'},
+      {s:'They <b>tidy up</b> their room every week.', a:true,  tip:'they → tidy up ✓'},
+      {s:'My father <b>make</b> breakfast on Sundays.', a:false, tip:'father = he → makes'}
+    ]
+  },
+  {
+    id:'tf-neg', tier:1, icon:'✗', name:'True or False: Negative', tag:'Spot errors',
+    desc:'Negative sentences. Is don\'t / doesn\'t used correctly?',
+    type:'tf',
+    questions:[
+      {s:'I <b>don\'t</b> like washing the dishes.', a:true,  tip:'I → don\'t + base ✓'},
+      {s:'My brother <b>doesn\'t walks</b> the dog.', a:false, tip:'after doesn\'t → walk (no -s)'},
+      {s:'We <b>don\'t</b> watch TV in the morning.', a:true,  tip:'we → don\'t ✓'},
+      {s:'She <b>don\'t</b> cook on Fridays.', a:false, tip:'she → doesn\'t'},
+      {s:'My parents <b>doesn\'t</b> work at the weekend.', a:false, tip:'parents = they → don\'t'},
+      {s:'He <b>doesn\'t</b> eat breakfast at home.', a:true,  tip:'he → doesn\'t + base ✓'},
+      {s:'My sister <b>doesn\'t</b> make her bed.', a:true,  tip:'sister = she → doesn\'t ✓'},
+      {s:'They <b>don\'t</b> take out the rubbish on Sundays.', a:true,  tip:'they → don\'t ✓'}
+    ]
+  },
+  {
+    id:'tf-q', tier:1, icon:'?', name:'True or False: Questions', tag:'Spot errors',
+    desc:'Questions. Is Do / Does used correctly with the right subject?',
+    type:'tf',
+    questions:[
+      {s:'<b>Do</b> your mother cook dinner?', a:false, tip:'mother = she → Does'},
+      {s:'<b>Does</b> he walk the dog every day?', a:true,  tip:'he → Does ✓'},
+      {s:'<b>Do</b> they live in London?', a:true,  tip:'they → Do ✓'},
+      {s:'<b>Does</b> your parents work on Saturdays?', a:false, tip:'parents = they → Do'},
+      {s:'<b>Do</b> she like washing the dishes?', a:false, tip:'she → Does'},
+      {s:'<b>Does</b> your sister help with the chores?', a:true,  tip:'sister = she → Does ✓'},
+      {s:'<b>Do</b> you and your brother make your beds?', a:true,  tip:'you + brother = you → Do ✓'},
+      {s:'<b>Does</b> his grandparents visit them often?', a:false, tip:'grandparents = they → Do'}
+    ]
+  },
+
+  /* ============ TIER 2: CORE ============ */
+  {
+    id:'quiz-aff', tier:2, icon:'🎯', name:'Quiz: Affirmative', tag:'Multiple choice',
+    desc:'Choose the correct verb form for positive sentences.',
+    type:'quiz', timed:true, timePerQ:12,
+    questions:[
+      {q:'My mother ___ dinner every evening.', o:['cook','cooks','cooking'], a:'cooks', tip:'mother = she → cooks'},
+      {q:'My grandparents ___ in a small village.', o:['live','lives','living'], a:'live', tip:'they → live'},
+      {q:'My brother ___ the dog twice a day.', o:['walk','walks','walking'], a:'walks', tip:'brother = he → walks'},
+      {q:'I usually ___ the dishes after dinner.', o:['wash','washes','washing'], a:'wash', tip:'I → wash'},
+      {q:'My sister ___ her room on Saturdays.', o:['tidy up','tidies up','tidying up'], a:'tidies up', tip:'sister = she → tidies up'},
+      {q:'My father ___ breakfast on Sundays.', o:['make','makes','making'], a:'makes', tip:'father = he → makes'},
+      {q:'They ___ the laundry at the weekend.', o:['do','does','doing'], a:'do', tip:'they → do'},
+      {q:'We ___ TV in the evening.', o:['watch','watches','watching'], a:'watch', tip:'we → watch'}
+    ]
+  },
+  {
+    id:'quiz-neg', tier:2, icon:'🚫', name:'Quiz: Negative', tag:'Multiple choice',
+    desc:'Choose don\'t or doesn\'t to make correct negative sentences.',
+    type:'quiz', timed:true, timePerQ:10,
+    questions:[
+      {q:'I ___ like cleaning the bathroom.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'I → don\'t'},
+      {q:'My brother ___ walk the dog in the morning.', o:['don\'t','doesn\'t','isn\'t'], a:'doesn\'t', tip:'brother = he → doesn\'t'},
+      {q:'My parents ___ work at the weekend.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'parents = they → don\'t'},
+      {q:'She ___ cook dinner on Fridays.', o:['don\'t','doesn\'t','isn\'t'], a:'doesn\'t', tip:'she → doesn\'t'},
+      {q:'We ___ have a big garden.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'we → don\'t'},
+      {q:'My grandmother ___ use a smartphone.', o:['don\'t','doesn\'t','isn\'t'], a:'doesn\'t', tip:'grandmother = she → doesn\'t'},
+      {q:'They ___ take out the rubbish every day.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'they → don\'t'},
+      {q:'He ___ make his bed in the morning.', o:['don\'t','doesn\'t','isn\'t'], a:'doesn\'t', tip:'he → doesn\'t'}
+    ]
+  },
+  {
+    id:'quiz-q', tier:2, icon:'❓', name:'Quiz: Questions', tag:'Multiple choice',
+    desc:'Choose Do or Does to build correct questions.',
+    type:'quiz', timed:true, timePerQ:10,
+    questions:[
+      {q:'___ your mother cook dinner?', o:['Do','Does','Is'], a:'Does', tip:'mother = she → Does'},
+      {q:'___ you help your parents with the chores?', o:['Do','Does','Is'], a:'Do', tip:'you → Do'},
+      {q:'___ your brother walk the dog?', o:['Do','Does','Is'], a:'Does', tip:'brother = he → Does'},
+      {q:'___ they live in the city centre?', o:['Do','Does','Is'], a:'Do', tip:'they → Do'},
+      {q:'___ your sister tidy up her room?', o:['Do','Does','Is'], a:'Does', tip:'sister = she → Does'},
+      {q:'___ your grandparents visit you often?', o:['Do','Does','Is'], a:'Do', tip:'grandparents = they → Do'},
+      {q:'___ your father make breakfast on Sundays?', o:['Do','Does','Is'], a:'Does', tip:'father = he → Does'},
+      {q:'___ you and your brother share a room?', o:['Do','Does','Is'], a:'Do', tip:'you + brother = you → Do'}
+    ]
+  },
+  {
+    id:'sort', tier:2, icon:'🗂️', name:'Group Sort: Spelling', tag:'Spelling rules',
+    desc:'Sort all 18 verbs into the correct spelling group for he / she / it.',
+    type:'sort',
+    categories:[
+      {key:'s',   label:'+s',   sub:'most verbs'},
+      {key:'es',  label:'+es',  sub:'-ch · -sh · -ss · -x · -o'},
+      {key:'ies', label:'-ies', sub:'consonant + y'}
+    ],
+    words:[
+      {w:'cook',  c:'s'},
+      {w:'help',  c:'s'},
+      {w:'walk',  c:'s'},
+      {w:'read',  c:'s'},
+      {w:'live',  c:'s'},
+      {w:'play',  c:'s'},
+      {w:'watch', c:'es'},
+      {w:'wash',  c:'es'},
+      {w:'go',    c:'es'},
+      {w:'do',    c:'es'},
+      {w:'finish',c:'es'},
+      {w:'teach', c:'es'},
+      {w:'study', c:'ies'},
+      {w:'fly',   c:'ies'},
+      {w:'try',   c:'ies'},
+      {w:'carry', c:'ies'},
+      {w:'tidy',  c:'ies'},
+      {w:'hurry', c:'ies'}
+    ]
+  },
+  {
+    id:'build-aff', tier:2, icon:'🧱', name:'Builder: Affirmative', tag:'Word order',
+    desc:'Put the words in the correct order to make positive sentences.',
+    type:'build',
+    questions:[
+      {words:['My','mother','cooks','dinner','every','evening'], answer:'My mother cooks dinner every evening', tip:'mother = she → cooks'},
+      {words:['I','wash','the','dishes','after','dinner'], answer:'I wash the dishes after dinner', tip:'I → wash (no -s)'},
+      {words:['My','brother','walks','the','dog','in','the','morning'], answer:'My brother walks the dog in the morning', tip:'brother = he → walks'},
+      {words:['We','do','the','laundry','on','Saturdays'], answer:'We do the laundry on Saturdays', tip:'we → do'},
+      {words:['My','grandparents','live','in','a','small','village'], answer:'My grandparents live in a small village', tip:'they → live'},
+      {words:['My','sister','tidies','up','her','room','every','week'], answer:'My sister tidies up her room every week', tip:'sister = she → tidies up'},
+      {words:['They','watch','TV','in','the','evening'], answer:'They watch TV in the evening', tip:'they → watch'},
+      {words:['My','father','makes','breakfast','on','Sundays'], answer:'My father makes breakfast on Sundays', tip:'father = he → makes'}
+    ]
+  },
+  {
+    id:'build-neg', tier:2, icon:'🚧', name:'Builder: Negative', tag:'Word order',
+    desc:'Put the words in the correct order to make negative sentences.',
+    type:'build',
+    questions:[
+      {words:['I','don\'t','like','washing','the','dishes'], answer:'I don\'t like washing the dishes', tip:'I → don\'t + base'},
+      {words:['My','brother','doesn\'t','walk','the','dog','in','the','morning'], answer:'My brother doesn\'t walk the dog in the morning', tip:'brother = he → doesn\'t + walk'},
+      {words:['We','don\'t','work','at','the','weekend'], answer:'We don\'t work at the weekend', tip:'we → don\'t'},
+      {words:['She','doesn\'t','cook','dinner','on','Fridays'], answer:'She doesn\'t cook dinner on Fridays', tip:'she → doesn\'t'},
+      {words:['My','parents','don\'t','live','in','the','city'], answer:'My parents don\'t live in the city', tip:'parents = they → don\'t'},
+      {words:['He','doesn\'t','make','his','bed','every','morning'], answer:'He doesn\'t make his bed every morning', tip:'he → doesn\'t'},
+      {words:['They','don\'t','take','out','the','rubbish','every','day'], answer:'They don\'t take out the rubbish every day', tip:'they → don\'t'},
+      {words:['My','grandmother','doesn\'t','use','a','smartphone'], answer:'My grandmother doesn\'t use a smartphone', tip:'grandmother = she → doesn\'t'}
+    ]
+  },
+
+  /* ============ TIER 3: CHALLENGE ============ */
+  {
+    id:'build-q', tier:3, icon:'❔', name:'Builder: Questions', tag:'Word order + ?',
+    desc:'Put the words in the correct order to make questions. Don\'t forget the question mark!',
+    type:'build',
+    questions:[
+      {words:['Do','you','help','your','parents','with','the','chores','?'], answer:'Do you help your parents with the chores?', tip:'Do + you + base verb'},
+      {words:['Does','your','mother','cook','dinner','every','evening','?'], answer:'Does your mother cook dinner every evening?', tip:'Does + she + base verb'},
+      {words:['Do','they','live','in','the','city','centre','?'], answer:'Do they live in the city centre?', tip:'Do + they + base verb'},
+      {words:['Does','your','brother','walk','the','dog','?'], answer:'Does your brother walk the dog?', tip:'Does + he + base verb'},
+      {words:['Do','your','grandparents','visit','you','often','?'], answer:'Do your grandparents visit you often?', tip:'Do + they + base verb'},
+      {words:['Does','your','sister','tidy','up','her','room','?'], answer:'Does your sister tidy up her room?', tip:'Does + she + base verb'},
+      {words:['What','do','you','do','at','the','weekend','?'], answer:'What do you do at the weekend?', tip:'Wh- + do + you + base verb'},
+      {words:['How','often','does','he','wash','the','dishes','?'], answer:'How often does he wash the dishes?', tip:'Wh- + does + he + base verb'}
+    ]
+  },
+  {
+    id:'fly-aff', tier:3, icon:'🎈', name:'Flying: Affirmative', tag:'Speed · positive',
+    desc:'Catch the correct affirmative form before it flies away.',
+    type:'flying', timed:true,
+    questions:[
+      {q:'My mother ___ dinner every evening.', o:['cooks','cook','cooking'], a:'cooks', tip:'mother = she → cooks'},
+      {q:'My grandparents ___ in the countryside.', o:['live','lives','living'], a:'live', tip:'they → live'},
+      {q:'My brother ___ the dog twice a day.', o:['walks','walk','walking'], a:'walks', tip:'brother = he → walks'},
+      {q:'She ___ the dishes after lunch.', o:['washes','wash','washing'], a:'washes', tip:'she → washes'},
+      {q:'I ___ my bed every morning.', o:['make','makes','making'], a:'make', tip:'I → make'},
+      {q:'My father ___ breakfast on Sundays.', o:['makes','make','making'], a:'makes', tip:'father = he → makes'},
+      {q:'We ___ the laundry at the weekend.', o:['do','does','doing'], a:'do', tip:'we → do'},
+      {q:'My sister ___ her room on Saturdays.', o:['tidies up','tidy up','tidying up'], a:'tidies up', tip:'sister = she → tidies up'}
+    ]
+  },
+  {
+    id:'fly-neg', tier:3, icon:'🎈', name:'Flying: Negative', tag:'Speed · negative',
+    desc:'Catch the correct negative form before it flies away.',
+    type:'flying', timed:true,
+    questions:[
+      {q:'I ___ like cleaning the bathroom.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'I → don\'t'},
+      {q:'My brother ___ walk the dog.', o:['doesn\'t','don\'t','isn\'t'], a:'doesn\'t', tip:'brother = he → doesn\'t'},
+      {q:'We ___ have a dishwasher at home.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'we → don\'t'},
+      {q:'She ___ cook dinner on Fridays.', o:['doesn\'t','don\'t','isn\'t'], a:'doesn\'t', tip:'she → doesn\'t'},
+      {q:'My parents ___ live in the city.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'parents = they → don\'t'},
+      {q:'My grandmother ___ use a smartphone.', o:['doesn\'t','don\'t','isn\'t'], a:'doesn\'t', tip:'grandmother = she → doesn\'t'},
+      {q:'They ___ take out the rubbish every day.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'they → don\'t'},
+      {q:'He ___ make his bed in the morning.', o:['doesn\'t','don\'t','isn\'t'], a:'doesn\'t', tip:'he → doesn\'t'}
+    ]
+  },
+  {
+    id:'fly-q', tier:3, icon:'🎈', name:'Flying: Questions', tag:'Speed · questions',
+    desc:'Catch the correct helper to make questions.',
+    type:'flying', timed:true,
+    questions:[
+      {q:'___ your mother cook dinner?', o:['Does','Do','Is'], a:'Does', tip:'mother = she → Does'},
+      {q:'___ you help with the chores?', o:['Do','Does','Is'], a:'Do', tip:'you → Do'},
+      {q:'___ your brother walk the dog?', o:['Does','Do','Is'], a:'Does', tip:'brother = he → Does'},
+      {q:'___ they live in London?', o:['Do','Does','Is'], a:'Do', tip:'they → Do'},
+      {q:'___ your sister tidy up her room?', o:['Does','Do','Is'], a:'Does', tip:'sister = she → Does'},
+      {q:'___ your grandparents visit you?', o:['Do','Does','Is'], a:'Do', tip:'grandparents = they → Do'},
+      {q:'___ your father make breakfast on Sundays?', o:['Does','Do','Is'], a:'Does', tip:'father = he → Does'},
+      {q:'What ___ you do at the weekend?', o:['do','does','are'], a:'do', tip:'you → do'}
+    ]
+  },
+  {
+    id:'boss', tier:3, icon:'🐲', name:'Boss: Speed Round', tag:'Mixed · 8 sec',
+    desc:'Ten mixed questions — affirmative, negative and questions. Eight seconds each.',
+    type:'quiz', timed:true, timePerQ:8, boss:true,
+    questions:[
+      {q:'My mother ___ dinner every evening.', o:['cooks','cook','cooking'], a:'cooks', tip:'she → cooks'},
+      {q:'I ___ like washing the dishes.', o:['don\'t','doesn\'t','am not'], a:'don\'t', tip:'I → don\'t'},
+      {q:'___ your brother walk the dog?', o:['Does','Do','Is'], a:'Does', tip:'he → Does'},
+      {q:'My grandparents ___ in a small village.', o:['live','lives','living'], a:'live', tip:'they → live'},
+      {q:'She ___ eat meat.', o:['doesn\'t','don\'t','isn\'t'], a:'doesn\'t', tip:'she → doesn\'t'},
+      {q:'___ you do the laundry?', o:['Do','Does','Is'], a:'Do', tip:'you → Do'},
+      {q:'My sister ___ her room on Saturdays.', o:['tidies up','tidy up','tidying up'], a:'tidies up', tip:'she → tidies up'},
+      {q:'They ___ take out the rubbish every day.', o:['don\'t','doesn\'t','isn\'t'], a:'don\'t', tip:'they → don\'t'},
+      {q:'___ your mother cook on Fridays?', o:['Does','Do','Is'], a:'Does', tip:'she → Does'},
+      {q:'My father ___ breakfast on Sundays.', o:['makes','make','making'], a:'makes', tip:'he → makes'}
+    ]
+  }
+];
+
+/* ============= ENGINE ============= */
+const state = {
+  currentGame:null,
+  qIndex:0, score:0, hearts:3, mistakes:0,
+  answered:false,
+  matchCards:[], matchSel:[],
+  sortQueue:[], sortIdx:0,
+  built:[], pool:[],
+  timerId:null, timeLeft:0,
+  flyTimeout:null
+};
+
+let ac = null;
+function beep(f,d,t){
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = t||'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.06, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }catch(e){}
+}
+const sOk  = () => { beep(680,.07); setTimeout(()=>beep(1020,.11),65); };
+const sBad = () => beep(170,.2,'sawtooth');
+const sWin = () => [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.14),i*90));
+const sClick = () => beep(540,.04,'triangle');
+
+function renderMap(){
+  const tiers = {1:[], 2:[], 3:[]};
+  GAMES.forEach(g => tiers[g.tier].push(g));
+
+  [1,2,3].forEach(t => {
+    const el = document.getElementById('tier' + t);
+    el.innerHTML = '';
+    tiers[t].forEach(g => {
+      const done = !!progress.completed[g.id];
+      const best = progress.best[g.id] || 0;
+      const stars = t === 1 ? '★' : t === 2 ? '★★' : '★★★';
+      const btn = document.createElement('button');
+      btn.className = 'game-card' + (done ? ' completed' : '');
+      btn.innerHTML = `
+        <div class="gc-top">
+          <div class="gc-ico">${g.icon}</div>
+          <div class="gc-stars">${stars}</div>
+        </div>
+        <h4>${g.name}</h4>
+        <p>${g.desc}</p>
+        <div class="gc-tag">${g.tag}${g.timed ? ' · ⏱' : ''}</div>
+        ${best ? `<div class="gc-best">best ${best}</div>` : ''}
+      `;
+      btn.onclick = () => startGame(g);
+      el.appendChild(btn);
+    });
+  });
+
+  const done = Object.keys(progress.completed).length;
+  document.getElementById('progressLabel').textContent = `${done} / ${GAMES.length} completed`;
+}
+
+function startGame(g){
+  sClick();
+  state.currentGame = g;
+  state.qIndex = 0;
+  state.score = 0;
+  state.hearts = 3;
+  state.mistakes = 0;
+  state.answered = false;
+  state.matchSel = [];
+  state.built = [];
+  state.pool = [];
+
+  document.getElementById('gamesMap').style.display = 'none';
+  document.getElementById('gameView').classList.add('active');
+  document.getElementById('gTitle').textContent = g.icon + '  ' + g.name;
+  document.getElementById('gSub').textContent = g.desc;
+  document.getElementById('gFb').className = 'fb';
+  document.getElementById('gFb').innerHTML = '';
+
+  updateGameHUD();
+
+  if(g.type === 'match') initMatch();
+  else if(g.type === 'sort') initSort();
+  else if(g.type === 'build') renderBuild();
+  else renderQuestion();
+}
+
+function exitGame(silent){
+  clearAllTimers();
+  if(!silent) sClick();
+  document.getElementById('gamesMap').style.display = '';
+  document.getElementById('gameView').classList.remove('active');
+  state.currentGame = null;
+  renderMap();
+}
+
+function updateGameHUD(){
+  document.getElementById('gHearts').textContent = '❤️'.repeat(state.hearts) + '🖤'.repeat(3 - state.hearts);
+  document.getElementById('gScore').textContent = state.score;
+
+  const g = state.currentGame;
+  let total = 0, done = 0;
+  if(!g) return;
+  if(g.type === 'match'){ total = g.pairs.length; done = state.matchCards.filter(c=>c.done).length/2; }
+  else if(g.type === 'sort'){ total = g.words.length; done = state.sortIdx; }
+  else { total = g.questions.length; done = state.qIndex; }
+  document.getElementById('gBar').style.width = (done/total*100) + '%';
+}
+
+function clearAllTimers(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  if(state.flyTimeout){ clearTimeout(state.flyTimeout); state.flyTimeout = null; }
+  document.getElementById('gTimer').classList.remove('on');
+}
+function startTimerBar(seconds, onEnd){
+  const bar = document.getElementById('gTimer');
+  const fill = document.getElementById('gTimerFill');
+  bar.classList.add('on');
+  state.timeLeft = seconds;
+  fill.style.width = '100%';
+  state.timerId = setInterval(() => {
+    state.timeLeft -= 0.1;
+    fill.style.width = Math.max(0, state.timeLeft / seconds * 100) + '%';
+    if(state.timeLeft <= 0){
+      clearAllTimers();
+      if(!state.answered && onEnd) onEnd();
+    }
+  }, 100);
+}
+
+function shuffle(a){
+  const r = a.slice();
+  for(let i=r.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [r[i],r[j]] = [r[j],r[i]];
+  }
+  return r;
+}
+function norm(s){
+  return s.toLowerCase().trim()
+    .replace(/[.!?,]/g,'')
+    .replace(/\s+/g,' ')
+    .replace(/[''`´]/g,"'")
+    .trim();
+}
+function fb(type, html, tip){
+  const el = document.getElementById('gFb');
+  el.className = 'fb ' + type;
+  el.innerHTML = html + (tip ? `<span class="tip">💡 ${tip}</span>` : '');
+}
+
+/* MATCH */
+function initMatch(){
+  const g = state.currentGame;
+  const cards = [];
+  g.pairs.forEach((p, i) => {
+    cards.push({id:'l'+i, text:p.l, kind:'left', key:i, done:false});
+    cards.push({id:'r'+i, text:p.r, kind:'right', key:i, done:false});
+  });
+  state.matchCards = shuffle(cards);
+  state.matchSel = [];
+  state.answered = false;
+  renderMatch();
+}
+function renderMatch(){
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `<div class="match-grid" id="mgrid"></div>`;
+  const grid = document.getElementById('mgrid');
+  state.matchCards.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'mcard ' + c.kind
+      + (c.done ? ' matched' : '')
+      + (state.matchSel.includes(c.id) ? ' sel' : '');
+    b.textContent = c.text;
+    b.disabled = c.done;
+    b.onclick = () => clickMatch(c);
+    grid.appendChild(b);
+  });
+  updateGameHUD();
+}
+function clickMatch(card){
+  if(state.answered || card.done) return;
+  if(state.matchSel.includes(card.id)){
+    state.matchSel = state.matchSel.filter(x => x !== card.id);
+    sClick(); renderMatch(); return;
+  }
+  if(state.matchSel.length === 0){
+    state.matchSel = [card.id];
+    sClick(); renderMatch(); return;
+  }
+  const first = state.matchCards.find(c => c.id === state.matchSel[0]);
+  if(first.kind === card.kind){
+    state.matchSel = [card.id];
+    sClick(); renderMatch(); return;
+  }
+  state.answered = true;
+  state.matchSel.push(card.id);
+  renderMatch();
+
+  const leftCard  = first.kind === 'left'  ? first : card;
+  const rightCard = first.kind === 'right' ? first : card;
+  const pair = state.currentGame.pairs[leftCard.key];
+  const ok = pair.r === rightCard.text;
+
+  setTimeout(() => {
+    if(ok){
+      sOk();
+      leftCard.done = true; rightCard.done = true;
+      state.score += 10;
+      fb('ok', `✓ Correct! <b>${leftCard.text} → ${rightCard.text}</b>`);
+      state.matchSel = []; state.answered = false;
+      renderMatch();
+      if(state.matchCards.every(c => c.done)) setTimeout(finishGame, 700);
+    } else {
+      sBad(); state.hearts--; state.mistakes++;
+      fb('no', `✗ Not a pair. <b>${leftCard.text}</b> goes with <b>${pair.r}</b>.`);
+      updateGameHUD();
+      setTimeout(() => {
+        state.matchSel = []; state.answered = false;
+        if(state.hearts <= 0) gameOver();
+        else renderMatch();
+      }, 950);
+    }
+  }, 240);
+}
+
+/* QUESTION-TYPE */
+function renderQuestion(){
+  const g = state.currentGame;
+  const q = g.questions[state.qIndex];
+  state.answered = false;
+  fb('', '');
+
+  const board = document.getElementById('gBoard');
+  const isTF = g.type === 'tf';
+
+  if(isTF){
+    board.innerHTML = `
+      <div class="prompt">${q.s}</div>
+      <div class="tf-row">
+        <button class="tf-btn t" id="tfT"><span class="tf-ico">✓</span>TRUE</button>
+        <button class="tf-btn f" id="tfF"><span class="tf-ico">✗</span>FALSE</button>
+      </div>`;
+    document.getElementById('tfT').onclick = () => checkTF(true, q);
+    document.getElementById('tfF').onclick = () => checkTF(false, q);
+  } else {
+    board.innerHTML = `
+      <div class="prompt">${q.q.replace(/___/g, '<span class="gap">?</span>')}</div>
+      <div class="options" id="opts"></div>`;
+    const opts = document.getElementById('opts');
+    q.o.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o;
+      b.onclick = () => checkChoice(b, o, q);
+      opts.appendChild(b);
+    });
+  }
+
+  if(g.timed && timersOn){
+    startTimerBar(g.timePerQ || 12, () => {
+      if(!state.answered){
+        state.answered = true;
+        onWrong(q, isTF ? (q.a ? 'TRUE' : 'FALSE') : q.a, '⏰ Time is up!');
+      }
+    });
+  }
+  updateGameHUD();
+}
+function checkTF(val, q){
+  if(state.answered) return;
+  state.answered = true;
+  clearAllTimers();
+  const ok = val === q.a;
+  document.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+  if(ok){
+    sOk(); state.score += 10;
+    document.getElementById(val ? 'tfT' : 'tfF').style.outline = '3px solid var(--mint)';
+    fb('ok', '✓ Correct! +10', q.tip);
+    updateGameHUD();
+    setTimeout(nextQ, 950);
+  } else {
+    document.getElementById(val ? 'tfT' : 'tfF').style.outline = '3px solid var(--rose)';
+    onWrong(q, q.a ? 'TRUE' : 'FALSE', `The sentence is <b>${q.a ? 'TRUE' : 'FALSE'}</b>.`);
+  }
+}
+function checkChoice(btn, val, q){
+  if(state.answered) return;
+  state.answered = true;
+  clearAllTimers();
+  const ok = val === q.a;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if(b.textContent === q.a) b.classList.add('correct');
+  });
+  if(ok){
+    sOk(); state.score += 10;
+    fb('ok', '✓ Correct! +10', q.tip);
+    updateGameHUD();
+    setTimeout(nextQ, 950);
+  } else {
+    btn.classList.add('wrong');
+    onWrong(q, q.a);
+  }
+}
+function onWrong(q, correct, custom){
+  sBad(); state.hearts--; state.mistakes++;
+  const board = document.getElementById('gBoard');
+  board.style.animation = 'none';
+  void board.offsetWidth;
+  board.style.animation = 'shakeX .4s';
+  fb('no', (custom ? custom + ' ' : '✗ Wrong. ') + `Correct answer: <b>${correct}</b>`, q.tip || '');
+  updateGameHUD();
+  if(state.hearts <= 0) setTimeout(gameOver, 1200);
+  else setTimeout(nextQ, 1700);
+}
+function nextQ(){
+  const g = state.currentGame;
+  state.qIndex++;
+  if(state.qIndex >= g.questions.length) finishGame();
+  else renderQuestion();
+}
+
+/* SORT */
+function initSort(){
+  const g = state.currentGame;
+  state.sortQueue = shuffle(g.words);
+  state.sortIdx = 0;
+  state.answered = false;
+  renderSort();
+}
+function renderSort(){
+  const g = state.currentGame;
+  if(state.sortIdx >= state.sortQueue.length){ finishGame(); return; }
+  const cur = state.sortQueue[state.sortIdx];
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `
+    <div class="sort-progress">${state.sortIdx + 1} / ${state.sortQueue.length}</div>
+    <div class="sort-word-wrap">
+      <div class="sort-word">${cur.w}</div>
+    </div>
+    <div class="sort-hint">he / she / it + this verb → which spelling rule?</div>
+    <div class="baskets" id="baskets"></div>`;
+  const bk = document.getElementById('baskets');
+  g.categories.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'basket b' + (i+1);
+    b.innerHTML = `<span class="b-label">${c.label}</span><span class="b-sub">${c.sub}</span>`;
+    b.onclick = () => checkSort(b, cur, c.key);
+    bk.appendChild(b);
+  });
+  updateGameHUD();
+}
+function checkSort(btn, cur, key){
+  if(state.answered) return;
+  state.answered = true;
+  const ok = key === cur.c;
+  document.querySelectorAll('.basket').forEach(b => b.disabled = true);
+  const corrected = cur.w + (cur.c === 's' ? 's' : cur.c === 'es' ? 'es' : 'ies');
+  if(ok){
+    sOk(); state.score += 10;
+    btn.style.outline = '3px solid var(--mint)';
+    fb('ok', `✓ Correct! <b>${cur.w} → ${corrected}</b>`);
+    state.sortIdx++;
+    updateGameHUD();
+    setTimeout(() => { state.answered = false; renderSort(); }, 850);
+  } else {
+    sBad(); state.hearts--; state.mistakes++;
+    btn.style.outline = '3px solid var(--rose)';
+    const right = state.currentGame.categories.findIndex(c => c.key === cur.c);
+    const rightBtn = document.querySelectorAll('.basket')[right];
+    if(rightBtn) rightBtn.style.outline = '3px solid var(--mint)';
+    fb('no', `✗ Wrong. <b>${cur.w}</b> → <b>${corrected}</b>`);
+    updateGameHUD();
+    if(state.hearts <= 0){ setTimeout(gameOver, 1300); return; }
+    setTimeout(() => { state.answered = false; state.sortIdx++; renderSort(); }, 1600);
+  }
+}
+
+/* BUILD */
+function renderBuild(){
+  const g = state.currentGame;
+  const q = g.questions[state.qIndex];
+  state.answered = false;
+  state.built = [];
+  state.pool = shuffle(q.words.map((w, i) => ({ id:i, w })));
+  fb('', '');
+  drawBuild();
+}
+function drawBuild(){
+  const q = state.currentGame.questions[state.qIndex];
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `
+    <div class="built-area ${state.built.length ? 'active' : ''}" id="builtArea">
+      ${state.built.length ? '' : '<span class="ph">Tap the words below to build the sentence…</span>'}
+    </div>
+    <div class="pool" id="poolArea"></div>`;
+
+  const ba = document.getElementById('builtArea');
+  state.built.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'tile placed';
+    b.textContent = item.w;
+    b.onclick = () => {
+      if(state.answered) return;
+      sClick();
+      state.pool.push(item);
+      state.built = state.built.filter(x => x !== item);
+      drawBuild();
+    };
+    ba.appendChild(b);
+  });
+
+  const pa = document.getElementById('poolArea');
+  state.pool.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'tile';
+    b.textContent = item.w;
+    b.onclick = () => {
+      if(state.answered) return;
+      sClick();
+      state.built.push(item);
+      state.pool = state.pool.filter(x => x !== item);
+      drawBuild();
+      if(state.pool.length === 0) setTimeout(() => checkBuild(q), 260);
+    };
+    pa.appendChild(b);
+  });
+
+  updateGameHUD();
+}
+function checkBuild(q){
+  if(state.answered) return;
+  state.answered = true;
+  const built = state.built.map(x => x.w).join(' ');
+  const correctList = q.answers || [q.answer];
+  const ok = correctList.some(a => norm(built) === norm(a));
+  const tiles = document.querySelectorAll('#builtArea .tile');
+  if(ok){
+    sOk(); state.score += 10;
+    tiles.forEach(t => t.classList.add('ok'));
+    fb('ok', '✓ Perfect! +10', q.tip);
+    updateGameHUD();
+    setTimeout(() => {
+      state.qIndex++;
+      if(state.qIndex >= state.currentGame.questions.length) finishGame();
+      else renderBuild();
+    }, 1050);
+  } else {
+    sBad(); state.hearts--; state.mistakes++;
+    tiles.forEach(t => t.classList.add('no'));
+    fb('no', `✗ Not quite. <span class="ans">Correct: <b>${correctList[0]}</b></span>`, q.tip);
+    updateGameHUD();
+    if(state.hearts <= 0){ setTimeout(gameOver, 1500); return; }
+    setTimeout(() => {
+      state.answered = false;
+      state.built = [];
+      state.pool = shuffle(state.currentGame.questions[state.qIndex].words.map((w,i)=>({id:i,w})));
+      drawBuild();
+    }, 2100);
+  }
+}
+
+/* FLYING */
+function renderFlying(){
+  const g = state.currentGame;
+  const q = g.questions[state.qIndex];
+  state.answered = false;
+  fb('', '');
+
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `
+    <div class="flying-stage" id="flyStage">
+      <div class="stage-prompt">${q.q.replace(/___/g, '<span style="color:var(--gold)">?</span>')}</div>
+    </div>`;
+
+  const stage = document.getElementById('flyStage');
+  const positions = [
+    {top:'28%', left:'8%'},
+    {top:'58%', left:'48%'},
+    {top:'38%', left:'68%'}
+  ];
+  const shuffledOpts = shuffle(q.o.slice());
+
+  shuffledOpts.forEach((opt, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'fly-wrapper f' + ['A','B','C'][i];
+    wrap.style.top = positions[i].top;
+    wrap.style.left = positions[i].left;
+    const chip = document.createElement('button');
+    chip.className = 'fly-chip shrinking';
+    chip.textContent = opt;
+    chip.style.animationDelay = (i * 0.25) + 's';
+    chip.onclick = () => checkFly(chip, opt, q);
+    wrap.appendChild(chip);
+    stage.appendChild(wrap);
+  });
+
+  if(g.timed && timersOn){
+    startTimerBar(7, () => {
+      if(!state.answered){
+        state.answered = true;
+        onWrong(q, q.a, '⏰ Too slow!');
+      }
+    });
+  } else {
+    state.flyTimeout = setTimeout(() => {
+      if(!state.answered){
+        state.answered = true;
+        onWrong(q, q.a, '⏰ The answers flew away!');
+      }
+    }, 7000);
+  }
+  updateGameHUD();
+}
+function checkFly(chip, val, q){
+  if(state.answered) return;
+  state.answered = true;
+  clearAllTimers();
+  const ok = val === q.a;
+  if(ok){
+    sOk(); state.score += 10;
+    chip.classList.remove('shrinking');
+    chip.classList.add('correct');
+    fb('ok', '✓ Caught it! +10', q.tip);
+    updateGameHUD();
+    setTimeout(nextQ, 950);
+  } else {
+    sBad(); state.hearts--; state.mistakes++;
+    chip.classList.remove('shrinking');
+    chip.classList.add('wrong');
+    onWrong(q, q.a);
+  }
+}
+const _origRender = renderQuestion;
+renderQuestion = function(){
+  const g = state.currentGame;
+  if(g.type === 'flying') return renderFlying();
+  return _origRender();
+};
+
+/* FINISH / GAMEOVER */
+function finishGame(){
+  clearAllTimers();
+  sWin();
+  const g = state.currentGame;
+  let stars = 3;
+  if(state.mistakes >= 1 && state.mistakes <= 2) stars = 2;
+  if(state.mistakes >= 3) stars = 1;
+
+  progress.completed[g.id] = true;
+  if(state.score > (progress.best[g.id] || 0)) progress.best[g.id] = state.score;
+  saveProgress();
+
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `
+    <div style="text-align:center">
+      <div style="font-size:56px;margin-bottom:14px">${stars === 3 ? '🏆' : stars === 2 ? '🎉' : '👏'}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:8px">
+        ${stars === 3 ? 'Perfect!' : 'Level Complete'}
+      </div>
+      <div style="font-size:34px;color:var(--gold);letter-spacing:8px;margin:10px 0 18px">
+        ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}
+      </div>
+      <div style="font-size:15px;color:var(--ink-soft);margin-bottom:22px">
+        Score: <b style="color:var(--gold)">${state.score}</b> · Mistakes: <b>${state.mistakes}</b>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="opt" style="padding:14px 22px;font-size:14px" onclick="exitGame()">Back to games</button>
+        <button class="opt" style="padding:14px 22px;font-size:14px" onclick="replayGame()">Play again</button>
+      </div>
+    </div>`;
+  document.getElementById('gFb').className = 'fb';
+  document.getElementById('gFb').innerHTML = '';
+  document.getElementById('gBar').style.width = '100%';
+}
+function replayGame(){
+  const g = state.currentGame;
+  exitGame(true);
+  setTimeout(() => {
+    const found = GAMES.find(x => x.id === g.id);
+    if(found) startGame(found);
+  }, 120);
+}
+function gameOver(){
+  clearAllTimers();
+  sBad();
+  const board = document.getElementById('gBoard');
+  board.innerHTML = `
+    <div style="text-align:center">
+      <div style="font-size:56px;margin-bottom:14px">💔</div>
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:8px">
+        No lives left
+      </div>
+      <div style="font-size:15px;color:var(--ink-soft);margin-bottom:22px">
+        Review the theory and try again — you'll get there.
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="opt" style="padding:14px 22px;font-size:14px" onclick="replayGame()">Try again</button>
+        <button class="opt" style="padding:14px 22px;font-size:14px" onclick="exitGame()">Back to games</button>
+        <button class="opt" style="padding:14px 22px;font-size:14px" onclick="switchTab('theory');exitGame(true)">Review theory</button>
+      </div>
+    </div>`;
+  document.getElementById('gFb').className = 'fb';
+  document.getElementById('gFb').innerHTML = '';
+}
+
+/* INIT */
+loadProgress();
+renderMap();
+</script>
+</body>
+</html>
